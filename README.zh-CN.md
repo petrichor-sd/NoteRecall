@@ -4,7 +4,19 @@
 
 让写过的笔记重新出现在眼前。NoteRecall 每隔 30 分钟在 Mac 桌面展示一篇 Markdown 笔记的摘录。工作窗口会自然盖住卡片。想接着读时，点「打开原文 ↗」就能回到 Obsidian。
 
-## 先拿两篇示例试试
+[**下载 Mac 通用安装包（DMG）**](https://github.com/petrichor-sd/NoteRecall/releases/download/v0.1.0/NoteRecall-0.1.0-macOS-universal.dmg) · [SHA-256 校验值](https://github.com/petrichor-sd/NoteRecall/releases/download/v0.1.0/SHA256SUMS.txt) · [查看截图](docs/NoteRecall.png)
+
+![NoteRecall 在两篇示例笔记间切换并调整卡片大小](docs/NoteRecall-demo.gif)
+
+## 安装到 Mac
+
+1. 点击上方链接下载通用安装包，适用于运行 macOS 14 及以上版本的 Apple 芯片和 Intel Mac，无需编译。
+2. 打开磁盘映像，将 **NoteRecall** 拖到 **Applications（应用程序）** 文件夹，再推出磁盘映像。
+3. 从「应用程序」启动 NoteRecall，选择允许展示在桌面上的 Markdown 笔记目录。右键卡片可以更换目录或退出。
+
+**首次打开时**，macOS 可能会拦截应用。此版本仅做了本地签名，没有 Apple 开发者发行签名，也未经过 Apple 公证。确认来源可信后，请参阅 [Apple 官方说明](https://support.apple.com/zh-cn/102445)，也可以按下方步骤自行编译。
+
+## 从源码编译并试用两篇示例
 
 需要安装 Xcode 命令行工具。如果执行 `xcrun --find swiftc` 失败，请先运行 `xcode-select --install`，完成安装后在终端运行以下命令。
 
@@ -29,7 +41,7 @@ make run
 | 换一篇 | 点右上角的圆形箭头 |
 | 更换来源或退出 | 右键卡片 |
 
-这是一个独立的桌面应用，运行时没有程序坞图标。要长期使用，先退出卡片，再把 `.build/NoteRecall.app` 复制到「应用程序」文件夹，从那里启动。应用不会自行设置开机启动。
+这是一个独立的桌面应用，运行时没有程序坞图标。如果你是从源码编译的，先退出卡片，再把 `.build/NoteRecall.app` 复制到「应用程序」文件夹，从那里启动。应用不会自行设置开机启动。
 
 ## 抽取规则与隐私
 
@@ -40,6 +52,6 @@ make run
 
 ## 开发与反馈
 
-`make test` 在临时目录中测试，`make build` 为当前 Mac 编译并完成本地签名。此版提供源码，不附经过 Apple 公证的安装包。无需第三方依赖。
+`make test` 在临时目录中测试，`make build` 为当前 Mac 编译并完成本地签名。无需第三方依赖。
 
 [Inbox.swift](Sources/Inbox.swift) 负责读取、抽取和摘要，[main.swift](Sources/main.swift) 负责卡片、文件夹选择和定时轮换。反馈问题时请附 macOS 版本和能够复现问题的虚构示例，避免公开真实笔记和个人路径。

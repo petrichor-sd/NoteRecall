@@ -4,7 +4,19 @@
 
 Revisit a note you forgot you wrote. NoteRecall places one Markdown excerpt on your Mac desktop, underneath your regular windows. Every 30 minutes it draws another note. Click **Open ↗** to pick up where you left off in Obsidian.
 
-## Try it with two sample notes
+[**Download for Mac · Universal DMG**](https://github.com/petrichor-sd/NoteRecall/releases/download/v0.1.0/NoteRecall-0.1.0-macOS-universal.dmg) · [SHA-256](https://github.com/petrichor-sd/NoteRecall/releases/download/v0.1.0/SHA256SUMS.txt) · [Screenshot](docs/NoteRecall.png)
+
+![NoteRecall switches between two sample notes and resizes the desktop card](docs/NoteRecall-demo.gif)
+
+## Install on a Mac
+
+1. Download the DMG above for **Apple silicon or Intel** running macOS 14 or later. No compiler required.
+2. Open the disk image, drag **NoteRecall** to **Applications**, then eject the disk image.
+3. Launch NoteRecall from Applications. Choose folders containing Markdown notes you are comfortable showing on your desktop. Right-click the card to change folders or quit.
+
+**First launch.** This build is ad-hoc signed, with no Developer ID signature or Apple notarization. macOS may block it. If you trust the source, consult [Apple’s guidance](https://support.apple.com/en-us/102445). You can also build from source below.
+
+## Build from source and try two sample notes
 
 You need a Mac with Xcode Command Line Tools. If `xcrun --find swiftc` fails, run `xcode-select --install` and finish the installation first.
 
@@ -29,7 +41,7 @@ Previewing works without Obsidian. **Open ↗** needs Obsidian and a note inside
 | Draw again | Click the circular arrow |
 | Change sources or quit | Right-click the card |
 
-NoteRecall is a standalone desktop app with no Dock icon. To keep it, quit the app and copy `.build/NoteRecall.app` to your Applications folder. Launch it from there. Nothing adds itself to Login Items.
+NoteRecall is a standalone desktop app with no Dock icon. For a local build, quit the app and copy `.build/NoteRecall.app` to your Applications folder. Launch it from there. Nothing adds itself to Login Items.
 
 ## What gets displayed
 
@@ -41,6 +53,6 @@ NoteRecall is a standalone desktop app with no Dock icon. To keep it, quit the a
 
 ## Development
 
-`make test` runs checks on temporary files. `make build` compiles and locally signs the app for the current Mac. This source release has no notarized installer. No third-party packages are required.
+`make test` runs checks on temporary files. `make build` compiles and locally signs the app for the current Mac. No third-party packages are required.
 
 [Inbox.swift](Sources/Inbox.swift) handles scanning, drawing and excerpts. [main.swift](Sources/main.swift) manages the window, folder picker and timer. To report a problem, include your macOS version and a minimal fictional note that reproduces it. Please keep private notes and paths out of issues.
